@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+  --color-pitch-50: #f0fdf4;
+  --color-pitch-100: #dcfce7;
+  --color-pitch-200: #bbf7d0;
+  --color-pitch-300: #9afc99;
+  --color-pitch-400: #86efac;
+  --color-pitch-500: #73d19e;
+  --color-pitch-600: #54d68e;
+  --color-pitch-700: #34d399;
+  --color-pitch-800: #10b981;
+  --color-pitch-900: #059669;
+  --color-pitch-950: #04453c;
+}
+
+@layer base {
+  html {
+    font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #05110e;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(4, 69, 60, 0.58), transparent 65%),
+      radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.09), transparent 40%),
+      radial-gradient(circle at 15% 75%, rgba(52, 211, 153, 0.06), transparent 45%);
+    min-height: 100svh;
+    color: #ecfdf5;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(11, 33, 27, 0.88) 0%, rgba(7, 22, 18, 0.92) 100%);
+  border: 1px solid rgba(115, 209, 158, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.glass-card-hover {
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(84, 214, 142, 0.36);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -12px rgba(4, 69, 60, 0.65);
+}
+
+.pitch-surface {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(16, 122, 74, 0.96) 0px,
+      rgba(16, 122, 74, 0.96) 44px,
+      rgba(13, 108, 65, 0.96) 44px,
+      rgba(13, 108, 65, 0.96) 88px
+    );
+}
+
+.goal-net {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes pulse-live {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.animate-live-dot {
+  animation: pulse-live 1.4s ease-in-out infinite;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+@keyframes goal-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) translateY(16px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-goal-pop {
+  animation: goal-pop 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(170px) rotate(540deg);
+  }
+}
+
+.animate-confetti {
+  animation: confetti-fall 1.1s ease-out forwards;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #05110e;
+}
+::-webkit-scrollbar-thumb {
+  background: #13382e;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1f5445;
+}
