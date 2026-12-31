@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import { getLeagueById, LEAGUES } from '../data/footballData'
 import type { LeagueId, Match, MatchPrediction, MatchStatus } from '../types/football'
+import stadiumHero from '../assets/stadium-hero.jpg'
+import HalftoneReveal from './HalftoneReveal'
 import { TeamCrest } from './TeamCrest'
 
 interface MatchesViewProps {
@@ -75,11 +77,31 @@ export function MatchesView({
     <div className="space-y-6">
       {/* Featured Match Hero */}
       {featured && (
-        <section className="group relative overflow-hidden rounded-3xl border border-pitch-400/25 bg-gradient-to-br from-pitch-950 via-[#07261f] to-[#041410] p-6 shadow-2xl shadow-pitch-950/70 transition hover:border-pitch-300/45 sm:p-8">
+        <section className="group relative overflow-hidden rounded-3xl border border-pitch-400/25 bg-[#051611] p-6 shadow-2xl shadow-pitch-950/70 transition hover:border-pitch-300/45 sm:p-8">
+          <div className="absolute inset-0">
+            <HalftoneReveal
+              src={stadiumHero}
+              fit="cover"
+              mode="duotone"
+              shape="dot"
+              cellSize={6}
+              angle={45}
+              inkColor="#1f8a5b"
+              accentColor="#54d68e"
+              paperColor="#051611"
+              contrast={1.15}
+              revealRadius={170}
+              softness={0.65}
+              linger={1.4}
+              wander
+              clickBurst
+              intro
+            />
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041410]/85 via-[#041410]/40 to-[#041410]/55" />
           <div className="pointer-events-none absolute -left-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full border border-pitch-300/10" />
-          <div className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-pitch-600/15 blur-3xl" />
 
-          <div className="relative flex flex-col gap-6">
+          <div className="pointer-events-none relative z-10 flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500/20 px-3 py-1 text-xs font-extrabold text-red-300 ring-1 ring-red-500/40">
@@ -101,7 +123,7 @@ export function MatchesView({
               <button
                 type="button"
                 onClick={onToggleSimulation}
-                className="inline-flex items-center gap-1.5 rounded-full bg-pitch-600/15 px-3 py-1 text-xs font-bold text-pitch-300 ring-1 ring-pitch-400/30 transition hover:bg-pitch-600/25"
+                className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-pitch-600/20 px-3 py-1 text-xs font-bold text-pitch-200 ring-1 ring-pitch-400/35 backdrop-blur-sm transition hover:bg-pitch-600/35"
               >
                 {liveSimulation ? (
                   <>
@@ -170,7 +192,7 @@ export function MatchesView({
               <button
                 type="button"
                 onClick={() => onOpenMatch(featured)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-pitch-600 px-4 py-2 text-xs font-black text-[#03241e] transition hover:bg-pitch-300"
+                className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl bg-pitch-600 px-4 py-2 text-xs font-black text-[#03241e] transition hover:bg-pitch-300"
               >
                 مركز المباراة والتوقعات
                 <ChevronLeft className="h-4 w-4" />
